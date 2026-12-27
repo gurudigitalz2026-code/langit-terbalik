@@ -5,7 +5,7 @@
 <title>Langit Terbalik</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Barlow+Semi+Condensed:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Barlow+Semi+Condensed:wght@500;700&family=Noto+Naskh+Arabic:wght@700&display=swap">
 <style>
 :root{--krim:#fff3dc;--laut:#0b333d;--merah:#e2381f;--padi:#ffc93c}
 *{box-sizing:border-box;margin:0}
@@ -72,7 +72,13 @@ dt{font-size:15px;font-weight:700}dd{margin:0;font:400 34px/1.1 "Bowlby One","Ar
 #senarai li{background:#0b333d;border-radius:10px;padding:8px 12px;font-size:16px;line-height:1.25}
 #senarai b{color:#7be08a}#senarai .tak b{color:var(--padi)}
 @media(max-height:760px) and (max-width:619px){#tamat.kuiz dl{display:none}}
-#sTeks span{white-space:nowrap}
+#sTeks .kata{white-space:nowrap}#sTeks,#sPilih button,#senarai li{overflow-wrap:anywhere}
+/* tulisan Jawi dan Arab: huruf lebih besar, ruang untuk baris */
+.arab{font-family:"Barlow Semi Condensed","Noto Naskh Arabic","Traditional Arabic","Geeza Pro",Arial,sans-serif}
+#sTeks.arab{font-size:27px;line-height:1.6;margin-bottom:8px}#sPilih .arab{font-size:22px;line-height:1.45}
+/* soalan panjang */
+#soal.panjang #sTeks.arab{font-size:21px}#soal.panjang #sTeks:not(.arab){font-size:18px;margin-bottom:8px}#soal.panjang #sPilih button{font-size:16px;min-height:46px;padding:6px 10px}#soal.panjang #sPilih .arab{font-size:18px}
+#soal{max-height:calc(100vh - 100px);overflow-y:auto}#info{white-space:pre-line}
 /* borang murid */
 #murid{background:var(--laut)}
 #murid form{width:min(420px,100%);display:grid;gap:8px;text-align:left}
@@ -87,7 +93,7 @@ dt{font-size:15px;font-weight:700}dd{margin:0;font:400 34px/1.1 "Bowlby One","Ar
 .dua{display:flex;gap:12px;align-items:center;justify-content:center;flex:none}.dua .mula{padding:0 40px}
 #tirai{position:fixed;inset:0;background:var(--laut);opacity:0;pointer-events:none;transition:opacity .28s}
 #tirai.on{opacity:1}
-@media(max-height:480px){#menu{padding-top:12px;gap:6px}h1{font-size:clamp(34px,15vh,60px)}.panel{padding-bottom:78px}.mula{height:54px;font-size:22px}#bar button{height:50px;font-size:13px}#bar svg{width:19px;height:19px}.panel p{font-size:15px}#menu .mula{margin-bottom:0}#kira{font-size:46vh}#bar{bottom:8px}#kata{top:27%;font-size:22px}#soal{bottom:64px;padding:10px 14px}#sTeks{margin-bottom:8px;font-size:20px}#sPilih button{min-height:46px;font-size:17px}#sMasa{margin-top:8px}#sUlas{margin-top:6px;font-size:16px}#mod button{height:40px}#tamat.kuiz dl,#tamat.kuiz h2{display:none}#tamat{gap:6px}#murid form{grid-template-columns:1fr 1fr;gap:4px 14px;width:min(620px,100%)}#murid h2,#rMurid,#murid .mula{grid-column:1/-1}#murid label{grid-row:2}#murid input,#murid select{grid-row:3;height:46px}#murid h2{font-size:26px}#siapa{height:36px}#menu:has(#siapa:not([hidden])) p{display:none}#menu:has(#siapa:not([hidden])) #mod{margin-top:auto}#hud .baca b{font-size:36px}#menu p{margin-top:auto;max-width:none}}
+@media(max-height:480px){#menu{padding-top:12px;gap:6px}h1{font-size:clamp(34px,15vh,60px)}.panel{padding-bottom:78px}.mula{height:54px;font-size:22px}#bar button{height:50px;font-size:13px}#bar svg{width:19px;height:19px}.panel p{font-size:15px}#menu .mula{margin-bottom:0}#kira{font-size:46vh}#bar{bottom:8px}#kata{top:27%;font-size:22px}#soal{bottom:64px;padding:10px 14px}#sTeks{margin-bottom:8px;font-size:20px}#sPilih button{min-height:46px;font-size:17px}#sMasa{margin-top:8px}#sUlas{margin-top:6px;font-size:16px}#mod button{height:40px}#tamat.kuiz dl,#tamat.kuiz h2{display:none}#tamat{gap:6px}#murid form{grid-template-columns:1fr 1fr;gap:4px 14px;width:min(620px,100%)}#murid h2,#rMurid,#murid .mula{grid-column:1/-1}#murid label{grid-row:2}#murid input,#murid select{grid-row:3;height:46px}#murid h2{font-size:26px}#siapa{height:36px}#menu:not(.tunggu):has(#siapa:not([hidden])) p{display:none}#menu:not(.tunggu):has(#siapa:not([hidden])) #mod{margin-top:auto}#soal{max-height:calc(100vh - 68px)}#sTeks.arab{font-size:23px;line-height:1.45}#sPilih .arab{font-size:19px}#hud .baca b{font-size:36px}#menu p{margin-top:auto;max-width:none}}
 @media(prefers-reduced-motion:reduce){#kira i{animation-name:pudar}@keyframes pudar{0%,100%{opacity:0}15%,80%{opacity:1}}}
 </style>
 <script>window.LT_HANTAR="https://script.google.com/macros/s/AKfycbygbLsxhkhHHsrdzgeIXtSZjg_zbYm8x76FGBFpWMUVQBKjQr4NV2eHRk9G_zA9nCfJmA/exec"</script>
@@ -542,7 +548,8 @@ const bunyi=(()=>{let c,induk,angin,anginF,anginG,siul,siulG,rel,relF,relG,apiG,
 
 /* ================= SOALAN =================
    Pendidikan Islam Tahun 3. Untuk menukar soalan: [soalan, jawapan betul, jawapan salah, jawapan salah]
-   Setiap pusingan mengambil satu soalan rawak daripada setiap bidang. */
+   Setiap pusingan mengambil 5 soalan yang diagihkan sama rata antara bidang.
+   Versi pautan murid mengambil soalan daripada helaian "Soalan"; senarai ini hanya digunakan jika helaian itu tidak dapat dicapai. */
 const BANK={
 'Al-Quran':[
   ['Berapakah ayat dalam surah al-Kafirun?','6','3','7'],
@@ -568,28 +575,33 @@ const BANK={
   ['Apabila mendapat nikmat, kita ucapkan…','Alhamdulillah','Astaghfirullah','Innalillah'],
   ['Kita mencintai Rasulullah SAW dengan mengamalkan…','Sunnah baginda','Sikap malas','Sikap sombong']]};
 const acak=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const beg={}; // soalan tidak berulang sehingga semua dalam bidang itu sudah keluar
-const pilihSoalan=()=>{const tempat=acak([0,1,2,...acak([0,1,2]).slice(0,2)]);return Object.keys(BANK).map((bidang,i)=>{if(!beg[bidang]?.length)beg[bidang]=acak(BANK[bidang]);const[teks,betul,...salah]=beg[bidang].pop(),pilih=acak(salah);pilih.splice(tempat[i],0,betul);return{bidang,teks,betul,pilih,jawab:null}})};
+const BIL=5,dariBaris=a=>a.map(([bidang,teks,betul,...salah])=>({bidang,teks,betul,salah,guna:0})),gunaB={};
+let SOALAN=dariBaris(Object.entries(BANK).flatMap(([b,q])=>q.map(x=>[b,...x])));
+// utamakan bidang yang paling kurang keluar, kemudian soalan yang paling kurang keluar; tiada soalan berulang dalam satu pusingan
+const pilihSoalan=()=>{const tempat=acak([0,1,2,...acak([0,1,2]).slice(0,2)]),kini={},set=[],urut=[...new Set(SOALAN.map(q=>q.bidang))];
+  while(set.length<BIL){let t=null,n;for(const q of acak(SOALAN)){if(set.includes(q))continue;const k=[kini[q.bidang]||0,gunaB[q.bidang]||0,q.guna],b=t?k[0]-n[0]||k[1]-n[1]||k[2]-n[2]:-1;if(b<0){t=q;n=k}}if(!t)break;set.push(t);t.guna++;kini[t.bidang]=n[0]+1;gunaB[t.bidang]=n[1]+1}
+  return set.sort((a,b)=>urut.indexOf(a.bidang)-urut.indexOf(b.bidang)).map((q,i)=>{const pilih=acak(q.salah);pilih.splice(tempat[i],0,q.betul);return{bidang:q.bidang,teks:q.teks,betul:q.betul,pilih,jawab:null}})};
+const ARAB=/[\u0600-\u06ff\u0750-\u077f\ufb50-\ufdff\ufe70-\ufefc]/,gaya=(e,x)=>{e.dir='auto';e.classList.toggle('arab',ARAB.test(x));return e},bdi=x=>{const e=document.createElement('bdi');e.textContent=x;return e};
 const HENTIAN=[T.lancar+110,T.pusing+75,T.puncak-42,T.gelungB+2,T.putusA-185],MASA_SOAL=30;
 const tulis=(id,x)=>{$(id).textContent=x};
 function tanya(i){const q=K.set[i];K.soal={q,i,baki:MASA_SOAL,fasa:0};$('kata').classList.remove('on');K.turbo=0;
-  tulis('sBidang',`Soalan ${i+1} daripada ${K.set.length}: ${q.bidang}`);$('sTeks').replaceChildren(...q.teks.split(' ').flatMap(w=>{const e=document.createElement('span');e.textContent=w;return[e,' ']}));tulis('sUlas','');$('sMasa').hidden=false;
-  $('sPilih').replaceChildren(...q.pilih.map(x=>{const b=document.createElement('button');b.textContent=x;b.onclick=()=>jawab(x);return b}));$('soal').hidden=false;bunyi.nada(660,.25,.2);bunyi.nada(880,.4,.14)}
+  tulis('sBidang',`Soalan ${i+1} daripada ${K.set.length}: ${q.bidang}`);gaya($('sTeks'),q.teks).replaceChildren(...q.teks.split(' ').flatMap(w=>{const e=document.createElement('span');e.textContent=w;if(w.length<19)e.className='kata';return[e,' ']}));$('soal').classList.toggle('panjang',q.teks.length>64||q.pilih.some(x=>x.length>26));tulis('sUlas','');$('sMasa').hidden=false;
+  $('sPilih').replaceChildren(...q.pilih.map(x=>{const b=document.createElement('button');b.textContent=x;b.onclick=()=>jawab(x);return gaya(b,x)}));$('soal').hidden=false;bunyi.nada(660,.25,.2);bunyi.nada(880,.4,.14)}
 function jawab(x){const o=K.soal;if(!o||o.fasa||K.mod!=='jalan')return;const q=o.q,ok=x===q.betul;q.jawab=x;rekod(q);o.fasa=1;o.baki=ok?1.7:3.8;$('sMasa').hidden=true;
-  for(const b of $('sPilih').children){b.disabled=true;b.className=b.textContent===q.betul?'betul':b.textContent===x?'salah':'pudar'}
-  tulis('sUlas',ok?(K.calm?'Betul!':'Betul! Turbo percuma!'):(x===null?'Masa tamat. ':'Belum tepat. ')+'Jawapannya: '+q.betul);
+  for(const b of $('sPilih').children){b.disabled=true;b.classList.add(b.textContent===q.betul?'betul':b.textContent===x?'salah':'pudar')}
+  $('sUlas').replaceChildren(...ok?[K.calm?'Betul!':'Betul! Turbo percuma!']:[(x===null?'Masa tamat. ':'Belum tepat. ')+'Jawapannya: ',bdi(q.betul)]);
   if(ok){K.betul++;[659,784,1047].forEach((f,i)=>setTimeout(()=>bunyi.nada(f,.35,.2),i*90));bunyi.ramai('woo',2,.5,.1)}else bunyi.nada(300,.35,.16,'sine',220)}
 function kemasSoal(dt){const o=K.soal;if(!o){const i=K.tanya;if(K.kuiz&&i<HENTIAN.length&&K.s>=HENTIAN[i]){K.tanya++;tanya(i)}return}
   o.baki-=dt;if(!o.fasa){$('sMasa').style.transform='scaleX('+clamp(o.baki/MASA_SOAL)+')';if(o.baki<=0)jawab(null)}
   else if(o.baki<=0){if(o.q.jawab===o.q.betul&&!K.calm)K.turbo=2.6;K.soal=null;$('soal').hidden=true}}
 function papanSkor(){const ada=K.kuiz;$('tamat').classList.toggle('kuiz',ada);$('skor').hidden=$('senarai').hidden=!ada;if(!ada)return;tulis('skor',`${K.betul} / ${K.set.length} betul`);
-  $('senarai').replaceChildren(...K.set.map(q=>{const l=document.createElement('li'),b=document.createElement('b'),ok=q.jawab===q.betul;l.className=ok?'':'tak';b.textContent=q.betul;l.append((ok?'✓ ':'✗ ')+q.teks+' ',b);if(!ok)l.append(q.jawab?` (jawapan kamu: ${q.jawab})`:' (tidak dijawab)');return l}))}
+  $('senarai').replaceChildren(...K.set.map(q=>{const l=document.createElement('li'),b=document.createElement('b'),ok=q.jawab===q.betul;l.className=ok?'':'tak';b.textContent=q.betul;b.dir='auto';l.append(ok?'✓ ':'✗ ',bdi(q.teks),' ',b);if(!ok)l.append(...q.jawab?[' (jawapan kamu: ',bdi(q.jawab),')']:[' (tidak dijawab)']);l.classList.toggle('arab',ARAB.test(q.teks+q.betul));return l}))}
 
 /* ================= HANTAR JAWAPAN KEPADA GURU =================
    Aktif hanya apabila LT_HANTAR diisi (versi pautan murid). Jawapan masuk giliran dalam peranti dahulu,
    jadi internet yang terputus tidak menghilangkannya. ID yang sama tidak digandakan oleh pelayan. */
-const ALAMAT=window.LT_HANTAR||'',KUNCI='langit-terbalik';
-let SIM={nama:'',kelas:'',antrian:[],draf:null};try{SIM={...SIM,...JSON.parse(localStorage.getItem(KUNCI)||'{}')}}catch{}
+const ALAMAT=window.LT_HANTAR||'',KUNCI='langit-terbalik',UTAMA='pendidikan-islam';
+let SIM={nama:'',kelas:'',antrian:[],draf:null,bank:{}};try{SIM={...SIM,...JSON.parse(localStorage.getItem(KUNCI)||'{}')}}catch{}
 const simpan=()=>{try{localStorage.setItem(KUNCI,JSON.stringify(SIM))}catch{}};
 // tiada header khas: Apps Script tidak menyokong permintaan preflight
 const panggil=(aksi,data)=>fetch(ALAMAT,{method:'POST',body:JSON.stringify({aksi,data}),credentials:'omit'}).then(r=>r.json()).then(r=>{if(!r.ok)throw Error(r.ralat||'Ralat pelayan');return r.hasil});
@@ -599,11 +611,26 @@ function proses(){clearTimeout(jamH);if(sibuk||!ALAMAT)return;const r=SIM.antria
   sibuk=true;const no=++giliranH,siap=buang=>{if(no!==giliranH)return;giliranH++;sibuk=false;clearTimeout(jamH);if(buang){gagalH=0;SIM.antrian=SIM.antrian.filter(x=>x.id!==r.id);simpan();proses()}else{gagalH++;jamH=setTimeout(proses,Math.min(60000,3000*2**gagalH))}statusHantar()};
   jamH=setTimeout(()=>siap(false),45000);panggil('simpanLarian',r).then(()=>siap(true),e=>siap(String(e&&e.message).includes('Data tidak lengkap')));statusHantar()}
 const tutupDraf=ubah=>{const d=SIM.draf;SIM.draf=null;if(d&&d.jawapan.length)SIM.antrian.push({...d,...ubah});simpan();proses()};
-const mulaRekod=()=>{tutupDraf();if(!ALAMAT||!K.kuiz||!SIM.nama)return;SIM.draf={id:Date.now().toString(36)+Math.random().toString(36).slice(2,10),nama:SIM.nama,kelas:SIM.kelas,jumlah:K.set.length,tamat:false,masa:0,jawapan:[]}};
+const mulaRekod=()=>{tutupDraf();if(!ALAMAT||!K.kuiz||!SIM.nama)return;SIM.draf={id:Date.now().toString(36)+Math.random().toString(36).slice(2,10),nama:SIM.nama,kelas:SIM.kelas,subjek:SUBJEK,tamat:false,masa:0,jawapan:[]}};
 const rekod=q=>{if(!SIM.draf)return;SIM.draf.jawapan.push({bidang:q.bidang,soalan:q.teks,pilih:q.jawab,betul:q.betul});simpan()};
 const lukisSiapa=()=>{$('siapa').hidden=!(ALAMAT&&K.kuiz&&SIM.nama);$('siapa').textContent=`${SIM.nama}, ${SIM.kelas} (tukar)`;$('bTukar').hidden=!(ALAMAT&&K.kuiz)};
 const bukaMurid=kosong=>{$('iNama').value=kosong?'':SIM.nama;if(!kosong||$('iKelas').tagName==='INPUT')$('iKelas').value=SIM.kelas;$('rMurid').textContent='';$('murid').hidden=false;$('iNama').focus()};
 addEventListener('online',()=>{if(!sibuk)proses()});
+
+/* ================= SOALAN DARIPADA GOOGLE SHEET =================
+   ?s=nama-subjek pada pautan menentukan subjek; tanpa ?s ialah Pendidikan Islam.
+   Soalan terakhir disimpan dalam peranti untuk digunakan apabila internet terputus. */
+const KOD=(new URLSearchParams(location.search).get('s')||'').trim().toLowerCase().replace(/\s+/g,'-')||UTAMA;
+let SUBJEK='Pendidikan Islam',soalS=ALAMAT?'muat':'ada',siap3D=false,noMuat=0;
+const lukisMula=()=>{if(!siap3D)return;const tahan=K.kuiz&&soalS!=='ada';$('menu').classList.toggle('tunggu',tahan);$('bStart').disabled=tahan&&soalS==='muat';$('bStart').textContent=tahan&&soalS!=='muat'?'Cuba lagi':'Start';
+  $('info').textContent=!tahan?(ALAMAT&&K.kuiz?'Soalan: '+SUBJEK+'\n':'')+'Dari sawah padi ke bandar yang tergantung di langit. Seret skrin untuk melihat sekeliling.':soalS==='muat'?'Memuatkan soalan…':soalS==='tiada'?'Soalan untuk pautan ini belum sedia. Beritahu guru kamu.':'Soalan tidak dapat dimuatkan. Semak internet kamu.'};
+const guna=b=>{SUBJEK=b.nama;SOALAN=dariBaris(b.soalan);for(const k in gunaB)delete gunaB[k];soalS='ada';lukisMula()};
+const gunaSimpanan=()=>{const b=SIM.bank[KOD];if(b)guna(b);else if(KOD===UTAMA)soalS='ada';else soalS='gagal';lukisMula()};
+const isiKelas=L=>{const lama=$('iKelas');if(!L.length||lama.tagName==='SELECT')return;const s=document.createElement('select'),v=(lama.value||SIM.kelas).toLowerCase();s.id='iKelas';s.append(new Option('Pilih kelas',''),...L.map(k=>new Option(k,k,false,k.toLowerCase()===v)));lama.replaceWith(s)};
+function ambilSoal(){const no=++noMuat;soalS='muat';lukisMula();const had=setTimeout(()=>{if(no===noMuat&&soalS==='muat')gunaSimpanan()},SIM.bank[KOD]||KOD===UTAMA?7000:25000);
+  panggil('ambilTetapan',{s:KOD}).then(r=>{if(no!==noMuat)return;clearTimeout(had);isiKelas(r&&r.kelas||[]);const b=r&&r.subjek;if(!b){gunaSimpanan();return}
+    if(!b.nama||b.soalan.length<BIL){delete SIM.bank[KOD];simpan();soalS='tiada';lukisMula();return}
+    SIM.bank[KOD]={nama:b.nama,soalan:b.soalan};simpan();guna(b)}).catch(()=>{if(no!==noMuat)return;clearTimeout(had);if(soalS==='muat')gunaSimpanan()})}
 
 /* ================= PERJALANAN ================= */
 const K={mod:'menu',s:0,v:0,t:0,masa:0,kira:0,kali:1,kamera:0,kuiz:true,set:[],betul:0,tanya:0,soal:null,calm:false,turbo:0,cas:1,goncang:0,maksV:0,maksY:0,putus:-1,naga:0,kata:-1,yaw:0,pitch:0,apiK:0,fov:75};
@@ -618,7 +645,7 @@ const SY=1.02; // pusat kerusi depan
 const susunKereta=s=>keretaApi.forEach((k,i)=>{pada(s+5-i*3.15,FC);bas.makeBasis(FC.r,FC.u,kz.copy(FC.t).negate());k.quaternion.setFromRotationMatrix(bas);k.position.copy(FC.p).addScaledVector(FC.u,.08)});
 
 function setSemula(){$('soal').hidden=true;Object.assign(K,{set:K.kuiz?pilihSoalan():[],betul:0,tanya:0,soal:null,s:0,v:0,masa:0,kali:1,turbo:0,cas:1,goncang:0,maksV:0,maksY:0,putus:-1,kata:-1,yaw:0,pitch:0,apiK:0,diNaga:0});uC.value=0;uH.value=0;uL.value=9;for(const m of serpihan){m.visible=true;m.position.copy(m.userData.c);m.rotation.set(0,0,0)}for(const b of bara)b.visible=false;cincin.visible=false;sinar.material.opacity=0;lampuApi.intensity=0;$('kata').classList.remove('on');tepi.s=-1}
-function mulakan(){bunyi.mula();if(K.kuiz&&ALAMAT&&!SIM.nama){bukaMurid();return}if(bunyi.c)bunyi.senyap();$('tirai').classList.add('on');K.mod='alih';for(const i of['menu','jeda','tamat','murid'])$(i).hidden=true;$('bPause').classList.remove('on');
+function mulakan(){bunyi.mula();if(K.kuiz&&soalS!=='ada'){if(soalS!=='muat')ambilSoal();return}if(K.kuiz&&ALAMAT&&!SIM.nama){bukaMurid();return}if(bunyi.c)bunyi.senyap();$('tirai').classList.add('on');K.mod='alih';for(const i of['menu','jeda','tamat','murid'])$(i).hidden=true;$('bPause').classList.remove('on');
   setTimeout(()=>{if(K.mod!=='alih')return;setSemula();mulaRekod();K.mod='kira';K.kira=3.999;K.nombor=4;$('kira').hidden=false;$('kira').textContent='';$('hud').hidden=false;$('tirai').classList.remove('on')},300)}
 function jeda(){if(K.mod==='jeda'){K.mod=K.dulu;$('jeda').hidden=true;$('bPause').classList.remove('on');bunyi.mula();return}
   if(K.mod!=='jalan'&&K.mod!=='kira')return;K.dulu=K.mod;K.mod='jeda';$('jeda').hidden=false;$('bPause').classList.add('on');bunyi.diam()}
@@ -706,14 +733,14 @@ function bingkai(t){requestAnimationFrame(bingkai);if(henti)return;const ms=Math
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&(K.mod==='jalan'||K.mod==='kira'))jeda()});
 
 /* kawalan */
-const pilihMod=x=>{K.kuiz=x;$('mSoal').setAttribute('aria-pressed',x);$('mBiasa').setAttribute('aria-pressed',!x);lukisSiapa()};$('mSoal').onclick=()=>pilihMod(true);$('mBiasa').onclick=()=>pilihMod(false);
+const pilihMod=x=>{K.kuiz=x;$('mSoal').setAttribute('aria-pressed',x);$('mBiasa').setAttribute('aria-pressed',!x);lukisSiapa();lukisMula()};$('mSoal').onclick=()=>pilihMod(true);$('mBiasa').onclick=()=>pilihMod(false);
 $('bStart').onclick=$('bLagi').onclick=$('bUlang').onclick=mulakan;$('bSambung').onclick=$('bPause').onclick=jeda;$('bCamera').onclick=kamera;$('bTurbo').onclick=turbo;$('bCalm').onclick=calm;
 const suis=()=>{bunyi.mula();const h=bunyi.togol();$('bSound').classList.toggle('on',h);$('bSound').setAttribute('aria-pressed',h);$('gBunyi').setAttribute('d',h?'M16.5 8.5a5 5 0 0 1 0 7M19 6a9 9 0 0 1 0 12':'m17 9.5 5 5m0-5-5 5')};$('bSound').onclick=suis;
 for(const b of document.querySelectorAll('button'))b.addEventListener('pointerup',()=>setTimeout(()=>b.blur(),0));
 $('siapa').onclick=()=>bukaMurid(false);$('bTukar').onclick=()=>bukaMurid(true);
 $('fMurid').onsubmit=e=>{e.preventDefault();const a=$('iNama').value.replace(/\s+/g,' ').trim(),b=$('iKelas').value.replace(/\s+/g,' ').trim();
   if(!a||!b){$('rMurid').textContent=a?'Isi kelas kamu dahulu.':'Isi nama kamu dahulu.';$(a?'iKelas':'iNama').focus();return}SIM.nama=a;SIM.kelas=b;simpan();lukisSiapa();document.activeElement?.blur();mulakan()};
-if(ALAMAT){tutupDraf();lukisSiapa();panggil('ambilTetapan').then(r=>{const L=r&&r.kelas||[];if(!L.length)return;const s=document.createElement('select'),v=($('iKelas').value||SIM.kelas).toLowerCase();s.id='iKelas';s.append(new Option('Pilih kelas',''),...L.map(k=>new Option(k,k,false,k.toLowerCase()===v)));$('iKelas').replaceWith(s)},()=>{})}
+if(ALAMAT){tutupDraf();lukisSiapa();ambilSoal()}
 addEventListener('keydown',e=>{if(e.repeat||!$('murid').hidden)return;const k=e.key.toLowerCase();if(k===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();K.mod==='menu'||K.mod==='tamat'?mulakan():jeda()}else if(K.soal&&'123'.includes(k)&&k)$('sPilih').children[k-1]?.click();else if(k==='c')kamera();else if(k==='t')turbo();else if(k==='k')calm();else if(k==='m')suis();else if(k==='p')jeda()});
 let seret=null;kanvas.addEventListener('pointerdown',e=>{seret=[e.clientX,e.clientY,K.yaw,K.pitch];kanvas.setPointerCapture(e.pointerId)});
 kanvas.addEventListener('pointermove',e=>{if(!seret)return;K.yaw=clamp(seret[2]+(e.clientX-seret[0])*.005,-2.4,2.4);K.pitch=clamp(seret[3]+(e.clientY-seret[1])*.004,-.9,.9)});
@@ -721,8 +748,8 @@ const lepas=()=>{if(!seret)return;seret=null;const b=()=>{if(seret)return;K.yaw*
 
 /* panaskan semua shader supaya tiada tersekat apabila naga muncul */
 setSemula();for(const b of bara)b.visible=true;cincin.visible=true;langkah(.016);rd.compile(sc,cam);rd.render(sc,cam);setSemula();
-$('info').textContent='Dari sawah padi ke bandar yang tergantung di langit. Seret skrin untuk melihat sekeliling.';$('bStart').disabled=false;
-window.__rc={K,T,S,L,N,MASA,LAJU,rd,cam,CINCIN,langkah,hud,naga,mulakan,lajuPada,beku(x){henti=x},lukis(){rd.render(sc,cam)},get dpr(){return dpr},get purata(){return purata},bunyi,SUARA,SORAK,BANK,HENTIAN,get SIM(){return SIM},menara,silinder,tiang};
+siap3D=true;lukisMula();
+window.__rc={K,T,S,L,N,MASA,LAJU,rd,cam,CINCIN,langkah,hud,naga,mulakan,lajuPada,beku(x){henti=x},lukis(){rd.render(sc,cam)},get dpr(){return dpr},get purata(){return purata},bunyi,SUARA,SORAK,BANK,HENTIAN,get SIM(){return SIM},get SOALAN(){return SOALAN},get soalS(){return soalS},menara,silinder,tiang};
 requestAnimationFrame(t=>{dulu=t;bingkai(t)});
 }
 </script>
