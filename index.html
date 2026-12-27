@@ -581,11 +581,11 @@ let SOALAN=dariBaris(Object.entries(BANK).flatMap(([b,q])=>q.map(x=>[b,...x])));
 const pilihSoalan=()=>{const tempat=acak([0,1,2,...acak([0,1,2]).slice(0,2)]),kini={},set=[],urut=[...new Set(SOALAN.map(q=>q.bidang))];
   while(set.length<BIL){let t=null,n;for(const q of acak(SOALAN)){if(set.includes(q))continue;const k=[kini[q.bidang]||0,gunaB[q.bidang]||0,q.guna],b=t?k[0]-n[0]||k[1]-n[1]||k[2]-n[2]:-1;if(b<0){t=q;n=k}}if(!t)break;set.push(t);t.guna++;kini[t.bidang]=n[0]+1;gunaB[t.bidang]=n[1]+1}
   return set.sort((a,b)=>urut.indexOf(a.bidang)-urut.indexOf(b.bidang)).map((q,i)=>{const pilih=acak(q.salah);pilih.splice(tempat[i],0,q.betul);return{bidang:q.bidang,teks:q.teks,betul:q.betul,pilih,jawab:null}})};
-const ARAB=/[\u0600-\u06ff\u0750-\u077f\ufb50-\ufdff\ufe70-\ufefc]/,gaya=(e,x)=>{e.dir='auto';e.classList.toggle('arab',ARAB.test(x));return e},bdi=x=>{const e=document.createElement('bdi');e.textContent=x;return e};
+const ARAB=/[\u0600-\u06ff\u0750-\u077f\ufb50-\ufdff\ufe70-\ufefc]/,arah=x=>/[a-z]/i.test(x)?'ltr':'auto',gaya=(e,x)=>{e.dir=arah(x);e.classList.toggle('arab',ARAB.test(x));return e},bdi=x=>{const e=document.createElement('bdi');e.dir=arah(x);e.textContent=x;return e};
 const HENTIAN=[T.lancar+110,T.pusing+75,T.puncak-42,T.gelungB+2,T.putusA-185],MASA_SOAL=30;
 const tulis=(id,x)=>{$(id).textContent=x};
 function tanya(i){const q=K.set[i];K.soal={q,i,baki:MASA_SOAL,fasa:0};$('kata').classList.remove('on');K.turbo=0;
-  tulis('sBidang',`Soalan ${i+1} daripada ${K.set.length}: ${q.bidang}`);gaya($('sTeks'),q.teks).replaceChildren(...q.teks.split(' ').flatMap(w=>{const e=document.createElement('span');e.textContent=w;if(w.length<19)e.className='kata';return[e,' ']}));$('soal').classList.toggle('panjang',q.teks.length>64||q.pilih.some(x=>x.length>26));tulis('sUlas','');$('sMasa').hidden=false;
+  tulis('sBidang',`Soalan ${i+1} daripada ${K.set.length}: ${q.bidang}`);gaya($('sTeks'),q.teks).replaceChildren(...ARAB.test(q.teks)&&arah(q.teks)==='ltr'?[q.teks]:q.teks.split(' ').flatMap(w=>{const e=document.createElement('span');e.textContent=w;if(w.length<19)e.className='kata';return[e,' ']}));$('soal').classList.toggle('panjang',q.teks.length>64||q.pilih.some(x=>x.length>26));tulis('sUlas','');$('sMasa').hidden=false;
   $('sPilih').replaceChildren(...q.pilih.map(x=>{const b=document.createElement('button');b.textContent=x;b.onclick=()=>jawab(x);return gaya(b,x)}));$('soal').hidden=false;bunyi.nada(660,.25,.2);bunyi.nada(880,.4,.14)}
 function jawab(x){const o=K.soal;if(!o||o.fasa||K.mod!=='jalan')return;const q=o.q,ok=x===q.betul;q.jawab=x;rekod(q);o.fasa=1;o.baki=ok?1.7:3.8;$('sMasa').hidden=true;
   for(const b of $('sPilih').children){b.disabled=true;b.classList.add(b.textContent===q.betul?'betul':b.textContent===x?'salah':'pudar')}
@@ -595,7 +595,7 @@ function kemasSoal(dt){const o=K.soal;if(!o){const i=K.tanya;if(K.kuiz&&i<HENTIA
   o.baki-=dt;if(!o.fasa){$('sMasa').style.transform='scaleX('+clamp(o.baki/MASA_SOAL)+')';if(o.baki<=0)jawab(null)}
   else if(o.baki<=0){if(o.q.jawab===o.q.betul&&!K.calm)K.turbo=2.6;K.soal=null;$('soal').hidden=true}}
 function papanSkor(){const ada=K.kuiz;$('tamat').classList.toggle('kuiz',ada);$('skor').hidden=$('senarai').hidden=!ada;if(!ada)return;tulis('skor',`${K.betul} / ${K.set.length} betul`);
-  $('senarai').replaceChildren(...K.set.map(q=>{const l=document.createElement('li'),b=document.createElement('b'),ok=q.jawab===q.betul;l.className=ok?'':'tak';b.textContent=q.betul;b.dir='auto';l.append(ok?'✓ ':'✗ ',bdi(q.teks),' ',b);if(!ok)l.append(...q.jawab?[' (jawapan kamu: ',bdi(q.jawab),')']:[' (tidak dijawab)']);l.classList.toggle('arab',ARAB.test(q.teks+q.betul));return l}))}
+  $('senarai').replaceChildren(...K.set.map(q=>{const l=document.createElement('li'),b=document.createElement('b'),ok=q.jawab===q.betul;l.className=ok?'':'tak';b.textContent=q.betul;b.dir=arah(q.betul);l.append(ok?'✓ ':'✗ ',bdi(q.teks),' ',b);if(!ok)l.append(...q.jawab?[' (jawapan kamu: ',bdi(q.jawab),')']:[' (tidak dijawab)']);l.classList.toggle('arab',ARAB.test(q.teks+q.betul));return l}))}
 
 /* ================= HANTAR JAWAPAN KEPADA GURU =================
    Aktif hanya apabila LT_HANTAR diisi (versi pautan murid). Jawapan masuk giliran dalam peranti dahulu,
